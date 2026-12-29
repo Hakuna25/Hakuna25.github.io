@@ -1,0 +1,69 @@
+@font-face { font-family: "Figtree"; src: url("../fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+
+.misc-head { padding-block: 3.5rem 2rem; }
+.misc-head h1 { font: 800 clamp(4rem, 14vw, 7.5rem)/0.9 "Figtree", sans-serif; letter-spacing: -0.05em; color: #e2512a; }
+.misc-head p { margin-top: 1rem; font: 500 1.375rem/1.4 "Figtree", sans-serif; }
+
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+.tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; min-height: 19rem; padding: 1.5rem; border-radius: 24px; overflow: hidden; isolation: isolate; }
+.tile h2, .lens { font: 700 1.625rem/1.15 "Figtree", sans-serif; letter-spacing: -0.02em; margin: 0 0 0.25rem; }
+.tile p { font-size: 1rem; }
+
+/* Piano */
+.piano { grid-column: span 7; background: #ffc83d; color: #33260a; }
+.keys { position: relative; display: flex; gap: 3px; height: 10.5rem; margin: 0 -1.5rem -1.5rem; padding-inline: 1.5rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.keys button { border: 0; padding: 0; cursor: pointer; transition: transform 0.12s, background 0.12s; transform-origin: top; }
+.keys .white { flex: 1; background: #fff; border-radius: 0 0 8px 8px; height: 9.25rem; }
+.keys .black { position: absolute; top: 0; left: calc(1.5rem + (100% - 3rem) * var(--i) / 10); width: calc((100% - 3rem) / 10 * 0.6); height: 5.5rem; margin-left: calc((100% - 3rem) / 10 * -0.3); background: #33260a; border-radius: 0 0 6px 6px; z-index: 1; }
+.keys .on { transform: scaleY(0.97); }
+.keys .white.on { background: #ffe9ae; }
+.keys .black.on { background: #7a5a14; }
+
+/* Swimming */
+.swim { grid-column: span 5; background: #12a5c9; color: #04262f; }
+.lanes { margin-inline: -1.5rem; }
+.lanes li { position: relative; height: 2.375rem; border-top: 3px dotted rgb(255 255 255 / 0.75); }
+.lanes li span { position: absolute; top: 50%; left: 0; translate: 0 -50%; padding: 0.125rem 0.75rem; border-radius: 999px; background: #fff; font-size: 0.8125rem; font-weight: 600; animation: swim var(--t) ease-in-out infinite alternate; }
+@keyframes swim { from { left: 1.5rem; } to { left: calc(100% - 1.5rem); transform: translateX(-100%); } }
+
+/* Surfing */
+.surf { grid-column: span 5; background: #cfe9ff; color: #0b2a52; }
+.waves { position: absolute; z-index: -1; left: 0; bottom: 0; width: 200%; height: 72%; }
+.waves path { animation: roll 6s linear infinite; }
+.waves .w1 { fill: #7cc0f5; animation-duration: 11s; }
+.waves .w2 { fill: #3b8fe0; animation-duration: 8s; animation-direction: reverse; }
+.waves .w3 { fill: #1c5fb8; }
+@keyframes roll { to { transform: translateX(-200px); } }
+
+/* Ukulele */
+.uke { grid-column: span 7; background: #c9562c; color: #fff; }
+.uke::before { content: ""; position: absolute; z-index: -1; width: 11rem; aspect-ratio: 1; right: 18%; bottom: -0.25rem; border-radius: 50%; background: #3b1509; box-shadow: 0 0 0 8px #e9a06b; }
+.strings { margin-inline: -1.5rem; }
+.strings button { display: grid; align-items: center; width: 100%; height: 2.375rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.strings span { height: 3px; background: #fff3e0; }
+.strings .on span { animation: pluck 0.5s linear; }
+@keyframes pluck { 0%, 30%, 60%, 90% { transform: translateY(-4px); } 15%, 45%, 75% { transform: translateY(4px); } 100% { transform: none; } }
+
+/* Photos */
+.lens { grid-column: 1 / -1; margin: 2.5rem 0 0.25rem; font-size: 2rem; }
+.photo { position: relative; }
+.altay { grid-column: span 7; }
+.page { grid-column: span 5; }
+.photo button { display: block; width: 100%; height: 25rem; padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: none; cursor: zoom-in; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--spring); }
+.altay img { object-position: 50% 80%; }
+.page img { object-position: 45% 50%; }
+@media (hover: hover) { .photo:hover img { transform: scale(1.04); } }
+.photo figcaption { position: absolute; top: 21.25rem; left: 1.25rem; padding: 0.5rem 1rem; border-radius: 999px; background: #fff; pointer-events: none; }
+.photo strong { font: 700 1.125rem/1.4 "Figtree", sans-serif; margin-right: 0.5rem; }
+.photo span { color: var(--muted); }
+.photo p { margin: 0.875rem 0.25rem 0; }
+
+@media (max-width: 46rem) {
+  .misc-head { padding-block: 2.5rem 1.5rem; }
+  .bento > * { grid-column: 1 / -1; }
+  .tile { min-height: 17rem; }
+  .photo button { height: 17rem; }
+  .photo figcaption { top: 13.25rem; }
+  .photo + .photo { margin-top: 1rem; }
+}

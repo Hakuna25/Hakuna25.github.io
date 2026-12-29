@@ -1,0 +1,5 @@
+# Newest first. "text" accepts Markdown.
+- { date: "Feb 2026", text: "Our paper is accepted to the ICRA 2026!" }
+- { date: "Aug 2025", text: "Our paper is accepted to the CoRL 2025!" }
+- { date: "Jun 2025", text: "Our soft-gripper co-design demo is accepted to the RSS 2025 Workshop!" }
+- { date: "May 2025", text: "Homepage has been setup!" }

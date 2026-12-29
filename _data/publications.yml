@@ -1,0 +1,60 @@
+# One entry per paper, newest first. "authors" and "note" accept Markdown.
+# Set "highlight: true" to tint a representative paper.
+# Use "video" (webm) or "image" for the thumbnail.
+- title: "Generating Robot Hands from Human Demonstrations"
+  url: https://yswhynot.github.io/generating-robot-hands/
+  venue: "Under review, 2026"
+  video: images/robot-hands.webm
+  alt: "A robot hand copying the finger motion of a human hand"
+  authors: >-
+    [Sha Yi](https://yswhynot.github.io/), [Nicklas Hansen](https://www.nicklashansen.com/), **Xueqian Bai**, [Carmelo Sferrazza](https://sferrazza.cc/), [Michael T. Tolley](https://tolley.eng.ucsd.edu/), and [Xiaolong Wang](https://xiaolonw.github.io/index.html)
+  links:
+    - { name: webpage, url: "https://yswhynot.github.io/generating-robot-hands/" }
+    - { name: arXiv, url: "https://arxiv.org/abs/2606.20549" }
+    - { name: code, url: "https://github.com/yswhynot/human2design" }
+
+- title: "Learning to Design Soft Hands using Reward Models"
+  url: https://hakuna25.github.io/softhand/
+  highlight: true
+  venue: "International Conference on Robotics & Automation (**ICRA**), 2026"
+  image: images/teaser-small.jpg
+  alt: "Soft hand designs in simulation and the learned design grasping real objects"
+  authors: >-
+    **Xueqian Bai**, [Nicklas Hansen](https://www.nicklashansen.com/), Adabhav Singh, [Michael T. Tolley](https://tolley.eng.ucsd.edu/), [Yan Duan](http://rockyduan.com/), [Pieter Abbeel](https://people.eecs.berkeley.edu/~pabbeel/), [Xiaolong Wang](https://xiaolonw.github.io/index.html), [Sha Yi](https://yswhynot.github.io/)
+  links:
+    - { name: webpage, url: "https://hakuna25.github.io/softhand/" }
+    - { name: arXiv, url: "https://arxiv.org/abs/2510.17086" }
+    - { name: code, url: "https://github.com/Hakuna25/Learning_to_design_softhands/tree/main" }
+    - { name: hardware, url: "https://github.com/Hakuna25/Learning_to_design_softhands/tree/main/hardware" }
+    - { name: twitter, url: "https://x.com/baicrystal25/status/1983968261579608168" }
+
+- title: "Co-Design of Soft Gripper with Neural Physics"
+  url: https://yswhynot.github.io/codesign-soft/
+  highlight: true
+  venue: "Conference on Robot Learning (**CoRL**), 2025"
+  video: images/corl25.webm
+  alt: "Sampled soft gripper designs grasping a bottle in simulation"
+  authors: >-
+    [Sha Yi](https://yswhynot.github.io/)<sup>*</sup>, **Xueqian Bai**<sup>*</sup>, Adabhav Singh, [Jianglong Ye](https://jianglongye.com/), [Michael T. Tolley](https://tolley.eng.ucsd.edu/) and [Xiaolong Wang](https://xiaolonw.github.io/index.html)
+  links:
+    - { name: webpage, url: "https://yswhynot.github.io/codesign-soft/" }
+    - { name: arXiv, url: "https://arxiv.org/pdf/2505.20404" }
+    - { name: code, url: "https://github.com/yswhynot/codesign-soft-gripper" }
+    - { name: hardware, url: "https://github.com/yswhynot/codesign-soft-gripper/tree/main/hardware" }
+    - { name: spotlight, url: "https://www.youtube.com/watch?v=rh2oxU1MCb0&t=8041" }
+
+- title: "An Improved MADDPG Algorithm Based on Apollonius Circle Guidance and Opponent Modeling for Multi-UAV Pursuit-Evasion Game"
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4853581
+  venue: "Preprint, 2024"
+  image: images/maddpg.png
+  alt: "Diagram of the improved MADDPG algorithm"
+  authors: "Xiao Wang, **Xueqian Bai**, Zhaohui Yang, Zhe Ma, Kewu Sun, Jiake Li"
+  note: "A new algorithm composed of the integration of expert knowledge and real-time sampled data, and the prediction of evader action."
+
+- title: "A Consistent Round-Up Strategy Based on PPO Path Optimization for the Leader–Follower Tracking Problem"
+  url: https://www.mdpi.com/1424-8220/23/21/8814
+  venue: "**Sensors**, 2023"
+  image: images/sensor.png
+  alt: "Diagram of the PPO round-up strategy"
+  authors: "Xiao Wang, Zhaohui Yang, **Xueqian Bai**, Mingjiang Ji, Hao Li and Dechao Ran"
+  note: "A consistent round-up strategy based on PPO path optimization to track targets."

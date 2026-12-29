@@ -1,0 +1,17 @@
+{% assign p = include.paper %}
+<article class="paper{% if p.highlight %} highlight{% endif %}">
+  <div class="paper-media{% if p.image %} is-figure{% endif %}">
+    {% if p.video %}
+    <video autoplay muted loop playsinline preload="metadata" aria-label="{{ p.alt }}"><source src="{{ p.video | relative_url }}" type="video/webm"></video>
+    {% else %}
+    <img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy">
+    {% endif %}
+  </div>
+  <div class="paper-text">
+    <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    <div class="authors">{{ p.authors | markdownify }}</div>
+    <div class="venue">{{ p.venue | markdownify }}</div>
+    {% if p.note %}<div class="note">{{ p.note | markdownify }}</div>{% endif %}
+    {% if p.links %}<ul class="paper-links">{% for l in p.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}</ul>{% endif %}
+  </div>
+</article>
