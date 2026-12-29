@@ -21,8 +21,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="{{ 'images/favicon-16x16.png' | relative_url }}">
   <link rel="manifest" href="{{ 'images/site.webmanifest' | relative_url }}">
   <link rel="preload" href="{{ 'assets/fonts/inter.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ 'assets/css/site.css' | relative_url }}">
-  {% if page.css %}<link rel="stylesheet" href="{{ page.css | prepend: 'assets/css/' | append: '.css' | relative_url }}">{% endif %}
+  <link rel="stylesheet" href="{{ 'assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {% if page.css %}<link rel="stylesheet" href="{{ page.css | prepend: 'assets/css/' | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body>
   <header class="topbar">
@@ -40,9 +40,9 @@
   <main class="wrap">
     {{ content }}
   </main>
-  <script src="{{ 'assets/js/site.js' | relative_url }}" defer></script>
-  <script src="{{ 'assets/js/cloud.js' | relative_url }}" defer></script>
-  {% if page.js %}<script src="{{ page.js | prepend: 'assets/js/' | append: '.js' | relative_url }}" defer></script>{% endif %}
+  <script src="{{ 'assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ 'assets/js/cloud.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  {% if page.js %}<script src="{{ page.js | prepend: 'assets/js/' | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>{% endif %}
   {% include analytics.html %}
 </body>
 </html>
