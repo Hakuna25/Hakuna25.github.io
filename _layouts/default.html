@@ -27,7 +27,7 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <a class="site-name" aria-label="{{ site.author.name }}, home" href="{{ '/' | relative_url }}" target="_self"><span class="full">{{ site.author.name }}</span><svg class="short" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.500a1 1 0 0 1-1 1h-4.500v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></a>
+      <a class="site-name" aria-label="{{ site.author.name }}, home" href="{{ '/' | relative_url }}" target="_self"><span class="full">{{ site.author.name }}</span></a>
       <nav aria-label="Main">
         {% for link in site.data.navigation.main %}<a href="{{ link.url | relative_url }}" target="_self"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title }}</a>{% endfor %}
         <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark">
