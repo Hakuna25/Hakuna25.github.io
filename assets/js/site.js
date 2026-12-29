@@ -2,13 +2,25 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
 
-  // Homepage: show the top bar once the profile has scrolled away
-  var bar = document.querySelector('.topbar.on-scroll'), profile = document.querySelector('.profile');
-  if (bar && profile) {
-    new IntersectionObserver(function (e) {
-      bar.classList.toggle('is-hidden', e[e.length - 1].isIntersecting);
-    }).observe(profile);
-  }
+  // Light/dark switch. Follows the system until the visitor picks one.
+  var root = document.documentElement, toggle = document.querySelector('.theme-toggle');
+  var setTheme = function (t) {
+    root.classList.add('is-switching');
+    root.dataset.theme = t;
+    document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#10151f' : '#ffffff';
+    toggle.setAttribute('aria-pressed', t === 'dark');
+    setTimeout(function () { root.classList.remove('is-switching'); }, 400);
+  };
+  toggle.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+  toggle.addEventListener('click', function () {
+    var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+    var saved; try { saved = localStorage.getItem('theme'); } catch (err) {}
+    if (!saved) setTheme(e.matches ? 'dark' : 'light');
+  });
 
   // Mark the section being read in the top bar
   var links = all('.topbar nav a').filter(function (a) { return a.hash && document.getElementById(a.hash.slice(1)); });

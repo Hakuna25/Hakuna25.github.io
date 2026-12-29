@@ -54,7 +54,7 @@
 .altay img { object-position: 50% 80%; }
 .page img { object-position: 45% 50%; }
 @media (hover: hover) { .photo:hover img { transform: scale(1.04); } }
-.photo figcaption { position: absolute; top: 21.25rem; left: 1.25rem; padding: 0.5rem 1rem; border-radius: 999px; background: #fff; pointer-events: none; }
+.photo figcaption { position: absolute; top: 21.25rem; left: 1.25rem; padding: 0.5rem 1rem; border-radius: 999px; background: var(--bg); pointer-events: none; }
 .photo strong { font: 700 1.125rem/1.4 "Figtree", sans-serif; margin-right: 0.5rem; }
 .photo span { color: var(--muted); }
 .photo p { margin: 0.875rem 0.25rem 0; }
